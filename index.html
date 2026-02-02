@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Annoying Meme Zone</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(45deg, #69c5ed, #426cd4);
+      overflow-x: hidden;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      position: relative;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      margin: 10px;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      background-color: #dd0c2e;
+      color: white;
+      transition: transform 0.2s, background-color 0.2s;
+      position: relative;
+      z-index: 10;
+    }
+    button:hover {
+      transform: scale(1.2);
+      background-color: #ff3b2f;
+    }
+    #popup {
+      position: absolute;
+      background: #fff;
+      padding: 15px 25px;
+      border: 2px solid #ff6f61;
+      border-radius: 10px;
+      display: none;
+      font-weight: bold;
+      z-index: 1000;
+    }
+    .meme {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      z-index: 5;
+      pointer-events: none;
+      animation: spin 5s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg);}
+      100% { transform: rotate(360deg);}
+    }
+  </style>
+</head>
+<body>
+  <h1>Very important business</h1>
+  <button id="annoyButton">Click me</button>
+
+  <div id="popup">stupid</div>
+
+  <script>
+    const button = document.getElementById('annoyButton');
+    const popup = document.getElementById('popup');
+
+    const memes = [
+      'https://i.pinimg.com/originals/c1/28/b8/c128b8dbb16d9a6d0e1505d640f2df91.jpg' , // meme 4
+      'https://i.pinimg.com/originals/c1/28/b8/c128b8dbb16d9a6d0e1505d640f2df91.jpg' ,
+      'https://i.pinimg.com/originals/c1/28/b8/c128b8dbb16d9a6d0e1505d640f2df91.jpg' ,
+      'https://i.pinimg.com/originals/c1/28/b8/c128b8dbb16d9a6d0e1505d640f2df91.jpg' ,
+      'https://i.pinimg.com/originals/c1/28/b8/c128b8dbb16d9a6d0e1505d640f2df91.jpg' ,
+      'https://i.pinimg.com/originals/c1/28/b8/c128b8dbb16d9a6d0e1505d640f2df91.jpg' ,
+    ];
+
+    // Make button move randomly on hover
+    button.addEventListener('mousemove', () => {
+      const x = Math.random() * (window.innerWidth - button.offsetWidth);
+      const y = Math.random() * (window.innerHeight - button.offsetHeight);
+      button.style.position = 'absolute';
+      button.style.left = x + 'px';
+      button.style.top = y + 'px';
+    });
+
+    // Show popup randomly
+    setInterval(() => {
+      const x = Math.random() * (window.innerWidth - 150);
+      const y = Math.random() * (window.innerHeight - 50);
+      popup.style.left = x + 'px';
+      popup.style.top = y + 'px';
+      popup.style.display = 'block';
+      setTimeout(() => popup.style.display = 'none', 1000);
+    }, 2000);
+
+    // Surprise alert on click
+    button.addEventListener('click', () => {
+      alert("Why did you click me?! 🤨");
+      shake = 10;
+    });
+
+    // Fun window shaking effect
+    let shake = 0;
+    setInterval(() => {
+      if (shake > 0) {
+        const offsetX = Math.random() * 10 - 5;
+        const offsetY = Math.random() * 10 - 5;
+        document.body.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+        shake--;
+      } else {
+        document.body.style.transform = '';
+      }
+    }, 50);
+
+    // Meme spawner
+    setInterval(() => {
+      const meme = document.createElement('img');
+      meme.src = memes[Math.floor(Math.random() * memes.length)];
+      meme.className = 'meme';
+      meme.style.left = Math.random() * (window.innerWidth - 120) + 'px';
+      meme.style.top = Math.random() * (window.innerHeight - 120) + 'px';
+      document.body.appendChild(meme);
+
+      // Remove meme after 5 seconds
+      setTimeout(() => meme.remove(), 5000);
+    }, 1500);
+
+  </script>
+</body>
+</html>
+
